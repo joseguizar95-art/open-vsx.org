@@ -52,7 +52,11 @@ pipeline {
     CONTAINER_NAME = 'open-vsx-org'
     IMAGE_TAG = sh(
       script: """
-        printf '%s-%s' "$(git rev-parse --short ${env.GIT_COMMIT})" "${env.BUILD_NUMBER}"
+        if [ "${env.TAG_NAME}" = "" ]; then
+          printf ${env.TAG_NAME}-${env.BUILD_NUMBER}
+        else
+          printf \$(git rev-parse --short ${env.GIT_COMMIT})-${env.BUILD_NUMBER}
+        fi
       """,
       returnStdout: true
     )
